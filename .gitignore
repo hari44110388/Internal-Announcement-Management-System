@@ -1,0 +1,17 @@
+# Environment files
+.env
+backend/.env
+
+# Maven / Java build outputs
+backend/target/
+*.jar
+*.war
+*.class
+
+# IDE & OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
