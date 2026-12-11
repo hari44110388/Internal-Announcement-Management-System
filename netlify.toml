@@ -1,0 +1,6 @@
+# The deployable site is the static HTML/CSS/JS frontend in /frontend.
+# It has no build step, so Netlify publishes the folder as-is.
+# The Spring Boot API in /backend (Java + MySQL) is not built or hosted here.
+[build]
+  command = ""
+  publish = "frontend"
