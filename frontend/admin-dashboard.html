@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Internal Announcement Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-brand">
+                <div class="brand-logo">IA</div>
+                <div>
+                    <p class="topbar-title">Internal Announcements</p>
+                    <p class="topbar-subtitle">Administration Console</p>
+                </div>
+            </div>
+            <div class="topbar-user">
+                <div class="user-pill">
+                    <span id="user-name">Admin</span>
+                    <span class="role-tag admin">ADMIN</span>
+                </div>
+                <button id="logout-btn" type="button" class="btn btn-secondary btn-sm">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-header">
+            <div>
+                <h2>Announcement Management</h2>
+                <p>Create, edit, delete, and control visibility for all announcements regardless of expiry status.</p>
+            </div>
+            <button id="refresh-btn" type="button" class="btn btn-secondary">Refresh</button>
+        </section>
+
+        <section class="stats-grid" aria-label="Announcement summary">
+            <div class="stat-card">
+                <div class="stat-label">Total</div>
+                <div id="stat-total" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Active</div>
+                <div id="stat-active" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Hidden</div>
+                <div id="stat-hidden" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Expired</div>
+                <div id="stat-expired" class="stat-value">0</div>
+            </div>
+        </section>
+
+        <div id="admin-alert" class="alert hidden" role="alert"></div>
+
+        <section class="admin-layout">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Create Announcement</h3>
+                </div>
+                <form id="create-form">
+                    <div class="form-group">
+                        <label for="create-title">Title</label>
+                        <input
+                            id="create-title"
+                            name="title"
+                            type="text"
+                            class="form-control"
+                            placeholder="Announcement title"
+                            maxlength="200"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="create-description">Description</label>
+                        <textarea
+                            id="create-description"
+                            name="description"
+                            class="form-control"
+                            placeholder="Write the announcement details..."
+                            maxlength="5000"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="create-expiry">Expiry Date</label>
+                        <input
+                            id="create-expiry"
+                            name="expiryDate"
+                            type="date"
+                            class="form-control"
+                            required
+                        >
+                    </div>
+
+                    <label class="checkbox-row">
+                        <input id="create-visible" name="visible" type="checkbox" checked>
+                        <span>Visible to employees immediately</span>
+                    </label>
+
+                    <button id="create-btn" type="submit" class="btn btn-primary btn-full">Publish Announcement</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>All Announcements</h3>
+                </div>
+                <div id="admin-announcements-list" class="admin-list" aria-live="polite"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Edit Announcement Modal -->
+    <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="edit-modal-title">Edit Announcement</h3>
+                <button id="close-modal-btn" type="button" class="btn btn-secondary btn-sm">Close</button>
+            </div>
+
+            <div id="edit-alert" class="alert hidden" role="alert"></div>
+
+            <form id="edit-form">
+                <input id="edit-id" type="hidden">
+                <div class="form-group">
+                    <label for="edit-title">Title</label>
+                    <input id="edit-title" type="text" class="form-control" maxlength="200" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-description">Description</label>
+                    <textarea id="edit-description" class="form-control" maxlength="5000" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-expiry">Expiry Date</label>
+                    <input id="edit-expiry" type="date" class="form-control" required>
+                </div>
+
+                <label class="checkbox-row">
+                    <input id="edit-visible" type="checkbox">
+                    <span>Visible to employees (when not expired)</span>
+                </label>
+
+                <div class="btn-row">
+                    <button id="save-edit-btn" type="submit" class="btn btn-primary">Save Changes</button>
+                    <button id="cancel-edit-btn" type="button" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

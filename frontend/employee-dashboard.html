@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard | Internal Announcement Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-brand">
+                <div class="brand-logo">IA</div>
+                <div>
+                    <p class="topbar-title">Internal Announcements</p>
+                    <p class="topbar-subtitle">Employee Portal</p>
+                </div>
+            </div>
+            <div class="topbar-user">
+                <div class="user-pill">
+                    <span id="user-name">Employee</span>
+                    <span class="role-tag employee">EMPLOYEE</span>
+                </div>
+                <button id="logout-btn" type="button" class="btn btn-secondary btn-sm">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-header">
+            <div>
+                <h2>Active Announcements</h2>
+                <p>Showing currently active and visible announcements. Expired notices are automatically hidden.</p>
+            </div>
+            <button id="refresh-btn" type="button" class="btn btn-secondary">Refresh</button>
+        </section>
+
+        <div id="employee-alert" class="alert hidden" role="alert"></div>
+
+        <section id="announcements-container" class="announcement-grid" aria-live="polite"></section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/employee-dashboard.js"></script>
+</body>
+</html>
