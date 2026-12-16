@@ -187,5 +187,8 @@ cd backend
 
 - **Local Frontend:** `http://localhost:5500/login.html`
 - **Local Backend API:** `http://localhost:8080/api`
-- **Deployed Frontend URL:** *Not yet deployed — add your hosted frontend URL (e.g., Netlify/Vercel/GitHub Pages) here upon deployment*
-- **Deployed Backend URL:** *Not yet deployed — add your hosted Spring Boot URL (e.g., Render/Railway/AWS) here upon deployment*
+- **Deployed Frontend URL (Netlify):** https://website-url-a291ba.netlify.app/login.html
+- **Deployed Backend URL (Render):** https://internal-announcement-management-system-rz34.onrender.com
+- **Source code:** [`frontend/`](https://github.com/hari44110388/Internal-Announcement-Management-System/tree/main/frontend) and [`backend/`](https://github.com/hari44110388/Internal-Announcement-Management-System/tree/main/backend)
+
+> The backend runs on Render's free plan and sleeps when idle, so the first request after a while can take up to a minute.
